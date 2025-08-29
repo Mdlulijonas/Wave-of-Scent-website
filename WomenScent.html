@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wave's Scent | Luxury Fragrances</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #fff;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Color Variables */
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --gold: #d4af37;
+            --light-gold: #f1e5ac;
+            --dark-gold: #b8941f;
+            --gray: #f8f8f8;
+        }
+        
+        /* Kunstler Script Font Style */
+        .kunstler {
+            font-family: 'Kaushan Script', cursive;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: var(--black);
+            color: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-family: 'Kaushan Script', cursive;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--black);
+        }
+        
+        .logo-text {
+            font-family: 'Kaushan Script', cursive;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+        
+        .logo-text span {
+            color: var(--gold);
+        }
+        
+        header nav a {
+            color: var(--white);
+            margin-left: 1.8rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        header nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        header nav a:hover {
+            color: var(--gold);
+        }
+        
+        header nav a:hover:after {
+            width: 100%;
+        }
+        
+        /* Hero Slider */
+        .hero-slider {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide-1 {
+            background-image: url('image2.jpeg');
+        }
+        
+        .slide-2 {
+            background-image: url('image1.jpeg');
+        }
+        
+        .slide-3 {
+            background-image: url('image2.jpeg');
+        }
+
+        .slide-4 {
+            background-image: url('image1.jpeg');
+        }
+        
+        .slide-content {
+            max-width: 800px;
+            padding: 2rem;
+            color: var(--white);
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .slide-content h1 {
+            font-family: 'Kaushan Script', cursive;
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: normal;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        
+        .slide-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+            padding: 12px 35px;
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+        
+        .btn:hover:before {
+            left: 0;
+        }
+        
+        .btn:hover {
+            color: var(--black);
+            border-color: var(--gold);
+        }
+        
+        .btn-primary {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--black);
+        }
+        
+        .btn-primary:hover {
+            background: var(--dark-gold);
+            border-color: var(--dark-gold);
+            color: var(--black);
+        }
+        
+        .slider-nav {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            z-index: 10;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            margin: 0 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .slider-dot.active {
+            background: var(--gold);
+        }
+        
+        .slide-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            color: var(--white);
+            cursor: pointer;
+            z-index: 10;
+            transition: color 0.3s ease;
+            background: rgba(0,0,0,0.3);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .slide-arrow:hover {
+            color: var(--gold);
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .arrow-left {
+            left: 30px;
+        }
+        
+        .arrow-right {
+            right: 30px;
+        }
+        
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        section h2 {
+            text-align: center;
+            font-family: 'Kaushan Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 3rem;
+            font-weight: normal;
+            position: relative;
+            color: var(--black);
+        }
+        
+        section h2:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+            margin: 20px auto;
+        }
+        
+        /* Products */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .product-card {
+            background: var(--white);
+            border: 1px solid #eee;
+            padding: 1.8rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .product-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .product-card:hover:before {
+            transform: scaleX(1);
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border-radius: 5px;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+        
+        .product-card h3 {
+            font-size: 1.4rem;
+            margin: 0.8rem 0;
+            color: var(--black);
+            font-family: 'Kaushan Script', cursive;
+        }
+        
+        .product-card p {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1.2rem;
+        }
+        
+        .price {
+            font-size: 1.4rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        /* Story Section */
+        .story-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .story-content p {
+            margin-bottom: 1.8rem;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+        
+        .newsletter h2 {
+            color: var(--white);
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .newsletter-form button {
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            padding: 0 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background: var(--dark-gold);
+        }
+        
+        /* Footer */
+        footer {
+            background: #111;
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+        
+        .footer-logo {
+            font-family: 'Kaushan Script', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+        
+        .footer-logo span {
+            color: var(--gold);
+        }
+        
+        .footer-section p {
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+            position: relative;
+            padding-bottom: 10px;
+            font-family: 'Kaushan Script', cursive;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+        }
+        
+        .footer-links a {
+            display: block;
+            color: var(--white);
+            margin-bottom: 10px;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            margin-top: 3rem;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+        }
+        
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: var(--white);
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            header nav {
+                margin-top: 1rem;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            header nav a {
+                margin: 0.5rem;
+            }
+            
+            .slide-content h1 {
+                font-size: 3rem;
+            }
+            
+            .slide-content p {
+                font-size: 1.1rem;
+            }
+            
+            .slide-arrow {
+                font-size: 2rem;
+                width: 50px;
+                height: 50px;
+            }
+            
+            .arrow-left {
+                left: 15px;
+            }
+            
+            .arrow-right {
+                right: 15px;
+            }
+            
+            section {
+                padding: 4rem 1rem;
+            }
+            
+            section h2 {
+                font-size: 2.8rem;
+            }
+            
+            .products {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .btn {
+                display: block;
+                margin: 10px auto;
+                width: 200px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                margin-bottom: 10px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-section h3:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="logo-container">
+            <div class="logo">WS</div>
+            <div class="logo-text">Wave's <span>of Scent</span></div>
+        </div>
+        <nav>
+            <a href="#fragrances">Fragrances</a>
+            <a href="#collections">Collections</a>
+            <a href="#story">Our Story</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Slider -->
+    <div class="hero-slider">
+        <!-- Slide 1 -->
+        <div class="slide slide-1 active">
+            <div class="slide-content">
+                <h1 class="kunstler">Your Scent</h1>
+                <p>Discover the art of fine fragrance crafted for the modern woman</p>
+                <a href="#collections" class="btn">Explore Now</a>
+                <a href="#contact" class="btn btn-primary">Find Your Scent</a>
+            </div>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="slide slide-2">
+            <div class="slide-content">
+                <h1 class="kunstler">Your Story</h1>
+                <p>Scents that tell your unique story and leave a lasting impression</p>
+                <a href="#collections" class="btn">View Collection</a>
+                <a href="#contact" class="btn btn-primary">Get in toch</a>
+            </div>
+        </div>
+        
+        <!-- Slide 3 -->
+        <div class="slide slide-3">
+            <div class="slide-content">
+                <h1 class="kunstler">Elegance in Every Drop</h1>
+                <p>Experience the essence of sophistication with our exclusive blends</p>
+                <a href="#collections" class="btn">Discover More</a>
+                <a href="#contact" class="btn btn-primary">We deliver</a>
+            </div>
+            
+        </div>
+
+            <!-- Slide 4 -->
+        <div class="slide slide-4">
+            <div class="slide-content">
+                <h1 class="kunstler">Luxury Redefined</h1>
+                <p>Leaving footprints of memory with your unique scent</p>
+                <a href="#collections" class="btn">Discover More</a>
+                <a href="#contact" class="btn btn-primary">Get yours today</a>
+            </div>
+            
+        </div>
+
+        
+        <!-- Slider Navigation -->
+        <div class="slider-nav">
+            <div class="slider-dot active" data-slide="0"></div>
+            <div class="slider-dot" data-slide="1"></div>
+            <div class="slider-dot" data-slide="2"></div>
+             <div class="slider-dot" data-slide="3"></div>
+        </div>
+        
+        <!-- Slider Arrows -->
+        <div class="slide-arrow arrow-left">&#10094;</div>
+        <div class="slide-arrow arrow-right">&#10095;</div>
+    </div>
+
+    <!-- Fragrances Section -->
+    <section id="fragrances">
+        <h2 class="kunstler">Signature Fragrances</h2>
+        <div class="products">
+            <div class="product-card fade-in">
+                <img src="image1.jpeg" alt="Eternal Bloom" class="product-img">
+                <h3 class="kunstler">Eternal Bloom</h3>
+                <p>A timeless floral blend with delicate undertones of jasmine and rose.</p>
+                <p class="price">R 599</p>
+            </div>
+            <div class="product-card fade-in">
+                <img src="image2.jpeg" alt="Midnight Symphony" class="product-img">
+                <h3 class="kunstler">Midnight Symphony</h3>
+                <p>Sophisticated and bold, a scent that lingers gracefully with notes of amber and vanilla.</p>
+                <p class="price">R 699</p>
+            </div>
+            <div class="product-card fade-in">
+                <img src="image2.jpeg" alt="Morning Dew" class="product-img">
+                <h3 class="kunstler">Morning Dew</h3>
+                <p>Fresh and invigorating with citrus top notes and a subtle musk base.</p>
+                <p class="price">R 549</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section id="collections" style="background: var(--gray);">
+        <h2 class="kunstler">Curated Collections</h2>
+        <div class="products">
+            <div class="product-card fade-in">
+                <img src="image1.jpeg" alt="Collection Classic" class="product-img">
+                <h3 class="kunstler">Classic Elegance</h3>
+                <p>For timeless sophistication and refined style.</p>
+                <p class="price">From R 999</p>
+            </div>
+            <div class="product-card fade-in">
+                <img src="image1.jpeg" alt="Collection Modern" class="product-img">
+                <h3 class="kunstler">Modern Muse</h3>
+                <p>Fresh, inspiring, and distinctly contemporary.</p>
+                <p class="price">From R 899</p>
+            </div>
+            <div class="product-card fade-in">
+                <img src="image2.jpeg" alt="Collection Luxury" class="product-img">
+                <h3 class="kunstler">Luxury Reserve</h3>
+                <p>Exclusive rare ingredients crafted for the discerning.</p>
+                <p class="price">From R 1,499</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story">
+        <h2 class="kunstler">Our Story</h2>
+        <div class="story-content">
+            <p>Wave's of Scent was born from a passion for artistry and elegance. Every fragrance is crafted to reflect individuality and the beauty of subtle expression.</p>
+            <p>Founded in Paris and perfected in South Africa, our perfumers blend the finest ingredients from around the world to create unique scents that tell your story.</p>
+            <p>Our mission: to let scent become an extension of your personality, an invisible accessory that completes your style and leaves a lasting impression.</p>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <h2 class="kunstler">Join Our Newsletter</h2>
+        <p>Subscribe to receive updates on new fragrances, exclusive offers, and fragrance tips.</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Your email address" required>
+            <button type="submit">Subscribe</button>
+        </form>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="kunstler">Get In Touch</h2>
+        <div class="story-content">
+            <p>Have questions about our fragrances or need assistance selecting the perfect scent? Our fragrance consultants are here to help you find your signature aroma.</p>
+            <p>Reach out to us via WhatsApp for personalized recommendations and exclusive offers.</p>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="https://wa.me/27655092417?text=Hi%20Women's%20Scent!%20I'd%20like%20to%20learn%20more%20about%20your%20fragrances." class="btn btn-primary">
+                    <i class="fab fa-whatsapp" style="margin-right: 8px;"></i> Chat on WhatsApp
+                </a>
+                <p style="color: #777; margin-top: 10px;">Mon-Fri: 9am-6pm | Sat: 10am-4pm</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">Wave's<span>of Scent</span></div>
+                <p>Crafting exquisite fragrances for the modern men&woman since 2015. Our scents are designed to empower and inspire.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="kunstler">Quick Links</h3>
+                <div class="footer-links">
+                    <a href="#fragrances">Fragrances</a>
+                    <a href="#collections">Collections</a>
+                    <a href="#story">Our Story</a>
+                    <a href="#contact">Contact Us</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="kunstler">Customer Care</h3>
+                <div class="footer-links">
+                    <a href="#">Shipping & Returns</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="kunstler">Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> 123 Fragrance Ave, Pretoria</p>
+                <p><i class="fas fa-phone" style="margin-right: 10px;"></i> +27 12 345 6789</p>
+                <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@wavesofsscent.com</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2025 Wave's Scent|Created by SDD Tech Email:mdlulijonas@gmail.com| All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/27123456789?text=Hi%20Women's%20Scent!%20I'd%20like%20to%20learn%20more%20about%20your%20fragrances." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.background = "rgba(10, 10, 10, 0.95)";
+                header.style.backdropFilter = "blur(10px)";
+            } else {
+                header.style.background = "var(--black)";
+                header.style.backdropFilter = "blur(5px)";
+            }
+        });
+
+        // Slider functionality
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        const arrows = document.querySelectorAll('.slide-arrow');
+        let currentSlide = 0;
+        let slideInterval;
+
+        // Function to show a specific slide
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = (n + slides.length) % slides.length;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        // Next slide function
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        // Start auto-sliding
+        function startSlideShow() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        // Initialize slider
+        function initSlider() {
+            // Add event listeners to dots
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const slideIndex = parseInt(this.getAttribute('data-slide'));
+                    showSlide(slideIndex);
+                    resetInterval();
+                });
+            });
+            
+            // Add event listeners to arrows
+            arrows.forEach(arrow => {
+                arrow.addEventListener('click', function() {
+                    if (this.classList.contains('arrow-right')) {
+                        nextSlide();
+                    } else {
+                        showSlide(currentSlide - 1);
+                    }
+                    resetInterval();
+                });
+            });
+            
+            // Start the slideshow
+            startSlideShow();
+        }
+
+        // Reset interval timer
+        function resetInterval() {
+            clearInterval(slideInterval);
+            startSlideShow();
+        }
+
+        // Initialize the slider
+        initSlider();
+
+        // Fade-in on scroll
+        const faders = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        
+        faders.forEach(el => observer.observe(el));
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('header nav a, .btn').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
